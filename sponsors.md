@@ -6,12 +6,12 @@ sponsors: example_sponsors
 show_sidebar: false
 ---
 
-## Sponsor link in navbar
+## Source link in navbar
 
-If you have a GitHub sponsors account set up, you can add your username to `gh_sponsor` in the `_config.yml` file and it will display a link to your profile on the right of the navbar.
+This fork does not use the upstream `gh_sponsor` setting. To show a "Source" link with a GitHub icon on the right of the navbar, set `source_code` in the `_config.yml` file to the URL of your source code repository.
 
 ```yaml
-gh_sponsor: chrisrhymes
+source_code: https://github.com/moov-io/your-project
 ```
 
 ## Creating a Sponsors Datafile

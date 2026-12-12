@@ -4,7 +4,7 @@
     "config:base"
   ],
   "groupName": "all",
-  "platformAutomerge": true,
+  "platformAutomerge": false,
   "packageRules": [
     {
       "matchUpdateTypes": [
@@ -13,14 +13,14 @@
         "pin",
         "digest"
       ],
-      "automerge": true
+      "automerge": false
     },
     {
-      "description": "Automerge GitHub Actions updates (including majors)",
+      "description": "Do not automerge GitHub Actions updates",
       "matchManagers": [
         "github-actions"
       ],
-      "automerge": true
+      "automerge": false
     },
     {
       "description": "Keep docker/image majors out of grouped update-all PRs and do not automerge them",
