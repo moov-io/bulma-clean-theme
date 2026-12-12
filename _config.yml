@@ -33,7 +33,12 @@ plugins:
 
 exclude: 
   - Gemfile
-  - clean-theme.gemspec
+  - bulma-clean-theme.gemspec
+  - AGENTS.md
+  - renovate.json
+  - package.json
+  - package-lock.json
+  - yarn.lock
   - Gemfile.lock
   - node_modules
   - vendor/bundle/

@@ -5,8 +5,43 @@
 
 This is a clean and simple Jekyll Theme built with the [Bulma](https://bulma.io/) framework, providing a modern looking site to start with. 
 
+## Moov fork
+
+This repository is the Moov fork of [chrisrhymes/bulma-clean-theme](https://github.com/chrisrhymes/bulma-clean-theme). The Moov project documentation sites use this fork directly from the `master` branch with [jekyll-remote-theme](https://github.com/benbalter/jekyll-remote-theme). A change on `master` changes these sites on their next build.
+
+To use this fork, add these gems to the `Gemfile` of your site:
+
+```ruby
+group :jekyll_plugins do
+  gem "jekyll-remote-theme"
+  gem "jekyll-feed", "~> 0.15"
+  gem "jekyll-sitemap", "~> 1.4"
+  gem "jekyll-paginate", "~> 1.1"
+  gem "jekyll-seo-tag", "~> 2.6"
+  gem "kramdown-parser-gfm", "~> 1.1"
+end
+```
+
+Then set `remote_theme` in the `_config.yml` of your site. Add `jekyll-remote-theme` to the `plugins` list, and keep the plugins that the list already contains:
+
+```yaml
+remote_theme: moov-io/bulma-clean-theme
+plugins:
+  - jekyll-remote-theme
+source_code: https://github.com/moov-io/your-project
+```
+
+The differences from the upstream theme are:
+
+* `source_code`: If you set `source_code` in `_config.yml`, the navbar shows a "Source" link with a GitHub icon on the right. This link replaces the upstream `gh_sponsor` link. The fork does not use `gh_sponsor`.
+* The first item in the navbar shows the site `title`. It replaces the upstream "Home" item.
+* The active item in the menubar is bold. The body text and the content headings are black.
+
+For local development, use Ruby 3.3 or an earlier version, with Jekyll 3.10. On Ruby 3.4 and later versions, `base64` and `bigdecimal` are not default gems. The build fails unless you add `gem "base64"` and `gem "bigdecimal"` to the `Gemfile`.
+
 ## Contents
 
+* [Moov fork](#moov-fork)
 * [Installation](#installation)
 * [Usage](#usage)
     * [Pages](#pages)
@@ -154,7 +189,7 @@ $primary: #333333;
 @import "main";
 ```
 
-You can overwrite any of the [Bulma initial variables](http://versions.bulma.io/0.7.0/documentation/overview/variables/) in this way as long as they are declared before the `@import "main"'`
+You can overwrite any of the [Bulma initial variables](https://versions.bulma.io/0.7.0/documentation/overview/variables/) in this way as long as they are declared before the `@import "main"'`
 
 #### Theme Color Meta Tag
 
@@ -526,12 +561,12 @@ show_sidebar: false
 
 ### Sponsors
 
-#### Sponsor link in navbar
+#### Source link in navbar
 
-If you have a GitHub sponsors account set up, you can add your username to `gh_sponsor` in the `_config.yml` file and it will display a link to your profile on the right of the navbar.
+This fork does not use the upstream `gh_sponsor` setting. To show a "Source" link with a GitHub icon on the right of the navbar, set `source_code` in the `_config.yml` file to the URL of your source code repository.
 
 ```yaml
-gh_sponsor: chrisrhymes
+source_code: https://github.com/moov-io/your-project
 ```
 
 #### Creating a Sponsors Datafile
@@ -625,13 +660,13 @@ comments: false
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/chrisrhymes/bulma-clean-theme. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [Contributor Covenant](http://contributor-covenant.org) code of conduct.
+Bug reports and pull requests are welcome on GitHub at https://github.com/chrisrhymes/bulma-clean-theme. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [Contributor Covenant](https://contributor-covenant.org) code of conduct.
 
 ## Development
 
 To set up your environment to develop this theme, run `bundle install`.
 
-Your theme is setup just like a normal Jekyll site! To test your theme, run `bundle exec jekyll serve` and open your browser at `http://localhost:4000`. This starts a Jekyll server using your theme. Add pages, documents, data, etc. like normal to test your theme's contents. As you make modifications to your theme and to your content, your site will regenerate and you should see the changes in the browser after a refresh, just like normal.
+Your theme is setup just like a normal Jekyll site! To test your theme, run `bundle exec jekyll serve` and open your browser at `http://localhost:4000/bulma-clean-theme/`. The `baseurl` in `_config.yml` is `/bulma-clean-theme`. This starts a Jekyll server using your theme. Add pages, documents, data, etc. like normal to test your theme's contents. As you make modifications to your theme and to your content, your site will regenerate and you should see the changes in the browser after a refresh, just like normal.
 
 ## License
 
