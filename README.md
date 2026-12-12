@@ -9,11 +9,16 @@ This is a clean and simple Jekyll Theme built with the [Bulma](https://bulma.io/
 
 This repository is the Moov fork of [chrisrhymes/bulma-clean-theme](https://github.com/chrisrhymes/bulma-clean-theme). The Moov project documentation sites use this fork directly from the `master` branch with [jekyll-remote-theme](https://github.com/benbalter/jekyll-remote-theme). A change on `master` changes these sites on their next build.
 
-To use this fork, add the plugin to the `Gemfile` of your site:
+To use this fork, add these gems to the `Gemfile` of your site:
 
 ```ruby
 group :jekyll_plugins do
   gem "jekyll-remote-theme"
+  gem "jekyll-feed", "~> 0.15"
+  gem "jekyll-sitemap", "~> 1.4"
+  gem "jekyll-paginate", "~> 1.1"
+  gem "jekyll-seo-tag", "~> 2.6"
+  gem "kramdown-parser-gfm", "~> 1.1"
 end
 ```
 
